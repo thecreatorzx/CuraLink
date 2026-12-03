@@ -4,12 +4,10 @@
 
 CuraLink is a full-stack, microservices-based web application designed to synthesize real-time medical research. By simultaneously querying PubMed, ClinicalTrials.gov, and OpenAlex, it aggregates the latest clinical data and feeds it into a local Large Language Model (LLM) to generate structured, context-aware insights, recommendations, and relevant trials.
 
-![CuraLink UI Preview](https://via.placeholder.com/1000x500.png?text=CuraLink+Dashboard+Preview)
-
 ## ✨ Key Features
 
 - **Real-Time Data Aggregation:** Concurrently fetches live data from PubMed (E-utilities), ClinicalTrials.gov (v2 API), and OpenAlex.
-- **TLS Firewall Bypass:** Utilizes advanced TLS-fingerprint spoofing (`curl_cffi`) to securely and reliably query government medical databases without rate-limit blocking.
+- **Reliable Fetching:** Uses `curl_cffi` for HTTPS requests to the medical data APIs, with results cached in MongoDB so repeat queries do not hit the sources again.
 - **Context-Aware Reasoning:** Maintains a stateful conversation history in MongoDB, allowing the LLM to understand follow-up questions (e.g., "What are the side effects of this treatment?") without losing the original medical context.
 - **Intelligent Caching Mechanism:** Expensive LLM inference and external API calls are cached in MongoDB using normalized keys, returning instant responses for previously searched queries.
 - **Strict JSON Pipeline:** The Python AI microservice forces the local LLM to output highly reliable, structured JSON containing condition overviews, insights, recommendations, and arrays of trials/publications.
@@ -43,6 +41,6 @@ CuraLink operates on a modern microservices architecture:
 - Python 3.10+
 - FastAPI & Uvicorn
 - Ollama (Local LLM Inference)
-- `curl_cffi` (Network/TLS Spoofing)
+- `curl_cffi` (HTTP client)
 
 ---
